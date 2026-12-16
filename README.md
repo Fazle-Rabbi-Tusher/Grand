@@ -20,6 +20,10 @@ Open [the local preview](http://127.0.0.1:4173). The development script rebuilds
 - `npm run build` writes a portable, self-contained page to `dist/index.html`.
 - `npm run build:web` writes `web/index.html` and a separate `web/assets/` folder. Serve the whole web folder over HTTP or HTTPS so the browser can load individual assets as needed. The web output uses relative paths.
 
+## Deploy
+
+Every push to `main` runs `.github/workflows/pages.yml`. The workflow builds `npm run build:web` and publishes the `web/` folder to the `gh-pages` branch. GitHub Pages serves that branch at https://fazle-rabbi-tusher.github.io/Grand/.
+
 ## Where to edit
 
 - `src/main.jsx` contains the company information, work types, photo captions, project enquiries, the SVG lettering, the ten sections and the scroll reveal.
