@@ -37,16 +37,17 @@ function Logo(){
 }
 // Original architectural lettering, drawn as a single five-bay wordmark.
 function Wordmark({image=false}){
- const letters=<g fill={image?'white':'currentColor'} fillRule="evenodd">
+ const letters=<g fill={image?'white':'url(#richGold)'} fillRule="evenodd">
    <path d="M42 0H158Q200 0 200 44V93H121V66H80V174H122V153H102V111H200V197Q200 240 158 240H42Q0 240 0 197V44Q0 0 42 0Z"/>
    <path d="M0 240V12Q0 0 12 0H157Q199 0 199 43V102Q199 130 171 141L205 240H120L91 154H79V240ZM79 59V103H118V59Z" transform="translate(214)"/>
    <path d="M0 240L32 26Q36 0 61 0H145Q171 0 174 26L207 240H126L123 202H83L80 240ZM90 147H116L107 64H99Z" transform="translate(432)"/>
    <path d="M0 240V12Q0 0 12 0H79L133 114V0H204V228Q204 240 192 240H125L71 128V240Z" transform="translate(652)"/>
    <path d="M0 240V0H143Q198 0 198 55V185Q198 240 143 240ZM79 64V176H119V64Z" transform="translate(870)"/>
   </g>;
+ const gold=<linearGradient id="richGold" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stopColor="#f0d38a"/><stop offset=".45" stopColor="#d0a143"/><stop offset="1" stopColor="#9c7128"/></linearGradient>;
  return <svg className="wordmark" viewBox="0 0 1068 240" role="img" aria-label="Grand">
  {image?<><defs><mask id="grandPhoto">{letters}</mask></defs>
- <image href={art.house} width="1068" height="240" preserveAspectRatio="xMidYMid slice" mask="url(#grandPhoto)"/></>:letters}
+ <image href={art.house} width="1068" height="240" preserveAspectRatio="xMidYMid slice" mask="url(#grandPhoto)"/></>:<><defs>{gold}</defs>{letters}</>}
  </svg>
 }
 const pad=n=>String(n).padStart(2,'0');

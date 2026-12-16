@@ -22,7 +22,7 @@ function build(){
 <html lang="en-AU">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0b09">
+<meta name="theme-color" content="#0d0d0d">
 <title>Grand Construction Group — Sydney builders since 1972</title>
 <meta name="description" content="Residential and commercial construction, renovation, restoration and property maintenance across Greater Sydney. Talk to the team at Grand Construction Group.">
 <link rel="icon" href="${sources['cropped-gcg-gold-192x192']}">

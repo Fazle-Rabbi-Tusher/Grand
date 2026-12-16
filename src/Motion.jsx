@@ -76,7 +76,7 @@ export function Pool(){
      vec3 R=reflect(normalize(vec3(0.,-.37,-1.)),N);
      vec2 reflected=vec2(p.x,.357+depth*.83)+vec2(R.x*.09,R.z*.034+h*.032);
      vec3 dusk=texture2D(pool,reflected).rgb;
-     vec3 glint=vec3(1.,.57,.21)*pow(max(0.,dot(N,normalize(vec3(.03,.96,-.31)))),78.)*.12;
+     vec3 glint=vec3(1.,.74,.32)*pow(max(0.,dot(N,normalize(vec3(.03,.96,-.31)))),78.)*.12;
      gl_FragColor=vec4(dusk*.67+glint,smoothstep(0.,.045,depth)*.43);
      #include <colorspace_fragment>
     }`
