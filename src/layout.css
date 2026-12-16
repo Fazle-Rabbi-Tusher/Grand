@@ -34,12 +34,6 @@ nav button:hover{color:var(--gold)}
 nav a:after,nav button:after{position:absolute;bottom:-5px;left:0;right:0;height:1px;background:var(--gold);content:'';transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
 nav a:hover:after,nav button:hover:after{transform:scaleX(1);transform-origin:left}
 .time{position:relative;grid-column:4;text-align:right;font-variant-numeric:tabular-nums}
-.audio{position:absolute;top:calc(100% + clamp(20px,1.24vw,46px));right:0;display:inline-flex;align-items:center;gap:11px;white-space:nowrap;padding:9px 16px;border:1px solid #f1ebdaaa;border-radius:60px;background:#17110925}
-.audio:hover{background:#0008;border-color:var(--gold)}
-.audio span{display:flex;align-items:center;gap:2px;height:12px;color:var(--gold)}
-.audio i{width:2px;background:currentColor;height:4px}.audio i:nth-child(2),.audio i:nth-child(4){height:8px;animation-delay:-.36s!important}.audio i:nth-child(3){height:12px;animation-delay:-.18s!important}
-.audio[aria-pressed=true] i{animation:pulse .55s infinite alternate}
-@keyframes pulse{0%{transform:scaleY(.45)}100%{transform:scaleY(1.75)}}
 .mobileMenu{display:none}
 .cover h1{grid-row:2;grid-column:1/3;font-size:clamp(3.2rem,4.4vw,8.6rem);letter-spacing:-.033em;line-height:1.035}
 .coverTop>p{grid-row:2;grid-column:3;max-width:25.6em;font-size:clamp(1.06rem,1.39vw,2.1rem);line-height:1.36;letter-spacing:-.043em;text-wrap:pretty}
@@ -169,7 +163,7 @@ textarea{min-height:85px}input:focus,textarea:focus{outline:1px solid var(--gold
 @media(max-width:1170px){
  .grid{grid-template-columns:23% 15% 46% 16%}
  .coverTop>p{max-width:24em;grid-column:3;padding-right:16px}
- nav{gap:1.45vw}.audio{padding:8px 13px}
+ nav{gap:1.45vw}
  .split>div:first-child{padding-right:4vw}
  .facts dl>div{flex-direction:column-reverse;align-items:start}.facts dt{text-align:left}.facts dl>div:last-child{align-items:flex-start}
 }
@@ -196,7 +190,6 @@ textarea{min-height:85px}input:focus,textarea:focus{outline:1px solid var(--gold
  .cover:after{background:linear-gradient(180deg,#0806009e,#0c0903a6 18%,#09070522 44%,#0908000f 59%,#070601a8 84%,#080704cc)}
  .coverTop{grid-template-columns:1fr auto auto;gap:20px 22px}
  .cover .identity{grid-column:1;grid-row:1;white-space:nowrap}.identity svg{width:28px}.identity{gap:9px}.time{grid-column:2;grid-row:1}.time>span{display:none}
- .audio{position:relative;top:auto;display:flex;padding:8px 12px;gap:6px}
  .mobileMenu{display:flex;grid-row:1;grid-column:3;height:34px;align-items:center;position:relative;z-index:3}
  .coverTop>h1{grid-row:2;grid-column:1/-1;font-size:clamp(3.6rem,8.3vw,6rem);margin-top:2vh}
  .coverTop>p{grid-column:1/-1;grid-row:3;max-width:22em;font-size:1.1rem;line-height:1.27;letter-spacing:-.036em}
@@ -227,7 +220,7 @@ textarea{min-height:85px}input:focus,textarea:focus{outline:1px solid var(--gold
  .cover{--g:16px}.coverTop{column-gap:14px;row-gap:15px}.coverTop .identity{font-size:.74rem}.coverTop .identity svg{width:25px}
  .coverTop>h1{margin-top:2svh;font-size:min(14.3vw,7.7svh);line-height:1.035}
  .coverTop>p{font-size:clamp(1rem,4.3vw,1.2rem);max-width:22em;line-height:1.32}
- .coverTop .audio{font-size:.71rem;padding:7px 11px}.identity>span{line-height:1.35}
+ .identity>span{line-height:1.35}
  .coverTop nav.open{inset:-16px -16px auto}.coverBase{gap:20px}.coverBase .pill{min-height:52px;padding:0 30px;font-size:1rem}
  .intro{height:222svh}.introPin:before{opacity:.22}
  .intro .sentence{font-size:11.55vw;margin-top:min(10svh,80px);line-height:1.09}
@@ -255,7 +248,7 @@ textarea{min-height:85px}input:focus,textarea:focus{outline:1px solid var(--gold
  .lightbox{padding:60px 12px 24px}.lightbox>div{font-size:1rem}
 }
 @media(max-width:378px){
- .audio span{display:none}.coverTop{column-gap:11px}.coverTop .identity{font-size:.67rem}.coverTop .audio{padding:7px}
+ .coverTop{column-gap:11px}.coverTop .identity{font-size:.67rem}
  .hero .mobileMenu{font-size:.72rem}.intro .sentence{margin-top:5svh}.serviceGrid{grid-template-columns:1fr}
  .serviceGrid article:nth-child(even){transform:none}.serviceGrid .frame{aspect-ratio:1.17}.caption{margin-top:28px}
 }

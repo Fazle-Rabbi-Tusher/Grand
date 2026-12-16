@@ -29,7 +29,7 @@ Vercel reads `vercel.json`: it runs `npm ci` and `npm run build:web`, then serve
 ## Where to edit
 
 - `src/main.jsx` contains the company information, work types, photo captions, project enquiries, the SVG lettering, the ten sections and the scroll reveal.
-- `src/Motion.jsx` controls the damped scroll tracking shared by every scroll effect, the pool surface, optional synthesised ambient sound, the expanding photo and the five-stage build sequence (edit `stages` to change its photos and text).
+- `src/Motion.jsx` controls the damped scroll tracking shared by every scroll effect, the pool surface, the expanding photo and the five-stage build sequence (edit `stages` to change its photos and text).
 - `src/Frame.jsx` is the photo frame used by services and projects. Its hover is pure CSS (a slow zoom, a soft shade and a rising label) in `src/layout.css`.
 - `src/layout.css` defines typography, responsive layouts, colours, easing tokens (`--ease`, `--soft`) and reduced-motion rules.
 - `Image-credits.txt` includes the image sources and generation prompts. Typeface licences are in assets. The built page includes these credits and dependency licences.
@@ -38,4 +38,4 @@ Vercel reads `vercel.json`: it runs `npm ci` and `npm run build:web`, then serve
 
 The service illustrations are concepts. The separate site gallery contains the photos published on the original site. One gallery image is labelled as a construction site in Cologne on the source site. Confirm project attribution, usage rights, client marks, membership, and the 1972, staffing and quality figures with the business before launch.
 
-The enquiry form prepares an email for the visitor to review and send, with a copy option for webmail. There is no server-side submission or enquiry storage. The website does not request microphone access or send analytics. Ambient sound starts only after a visitor opts in.
+The enquiry form prepares an email for the visitor to review and send, with a copy option for webmail. There is no server-side submission or enquiry storage. The website does not send analytics.

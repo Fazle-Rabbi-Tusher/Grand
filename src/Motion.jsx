@@ -1,4 +1,4 @@
-import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
+import React,{useEffect,useLayoutEffect,useRef} from 'react';
 import * as T from 'three';
 const art=window.GRAND,clamp=n=>Math.max(0,Math.min(1,n)),ease=n=>n*n*(3-2*n);
 export const quiet=matchMedia('(prefers-reduced-motion:reduce)');
@@ -107,33 +107,6 @@ export function Pool(){
   return ()=>{cancelAnimationFrame(frame);ro.disconnect();io.disconnect();renderer.dispose();water.geometry.dispose();water.material.dispose();env.dispose();img.removeEventListener('load',measure);document.removeEventListener('visibilitychange',kick);host.parentElement?.removeEventListener('pointermove',pointer)};
  },[]);
  return <div ref={ref} className="coverPhoto"><img src={art.house} alt="Architectural illustration of a sandstone and timber residence at dusk" fetchPriority="high"/><canvas aria-hidden="true"/></div>
-}
-
-export function Sound(){
- const [on,setOn]=useState(false),audio=useRef();
- function toggle(){
-  if(!audio.current){
-   const ctx=new AudioContext(),volume=ctx.createGain();volume.gain.value=0;volume.connect(ctx.destination);
-   const noise=ctx.createBuffer(1,ctx.sampleRate*6,ctx.sampleRate),channel=noise.getChannelData(0);
-   for(let i=0;i<channel.length;i++)channel[i]=Math.random()*2-1;
-   const water=ctx.createBufferSource();water.buffer=noise;water.loop=true;
-   const low=ctx.createBiquadFilter();low.type='lowpass';low.frequency.value=720;
-   water.connect(low).connect(volume);water.start();
-   const lfo=ctx.createOscillator(),swell=ctx.createGain();lfo.frequency.value=.114;swell.gain.value=325;
-   lfo.connect(swell).connect(low.frequency);lfo.start();
-   [110,164.81,220.16,277.18,329.63].forEach((f,i)=>{
-    const tone=ctx.createOscillator(),gain=ctx.createGain(),osc=ctx.createOscillator(),a=ctx.createGain();
-    tone.frequency.value=f;gain.gain.value=.032/(1+i*.47);osc.frequency.value=.061+.031*i;a.gain.value=.024/(1+i*.47);
-    osc.connect(a).connect(gain.gain);tone.connect(gain).connect(volume);osc.start();tone.start();
-   });
-   audio.current={ctx,volume};
-  }
-  const {ctx,volume}=audio.current;
-  ctx.resume();volume.gain.cancelScheduledValues(ctx.currentTime);
-  volume.gain.setTargetAtTime(on?0:.37,ctx.currentTime,.18);setOn(!on);
- }
- useEffect(()=>()=>audio.current?.ctx.close(),[]);
- return <button className="audio micro" aria-pressed={on} onClick={toggle}><span aria-hidden="true">{[1,2,3,4,5].map(i=><i key={i}/>)}</span>Sound {on?'on':'off'}</button>
 }
 
 export function OpeningStatement({stamp}){

@@ -1,7 +1,7 @@
 import React,{useState,useEffect,useLayoutEffect,useRef} from 'react';
 import {createRoot} from 'react-dom/client';
 import {Frame} from './Frame.jsx';
-import {Pool,Sound,OpeningStatement,Process,useTrack,quiet} from './Motion.jsx';
+import {Pool,OpeningStatement,Process,useTrack,quiet} from './Motion.jsx';
 
 const art=window.GRAND, mail='info@grandconstructiongroup.com.au';
 const services=[
@@ -70,7 +70,7 @@ function Cover({start}){
   <div className="grid coverTop">
    <Logo/><div className="locale micro">Sydney — NSW<br/><span>Est. 1972</span></div>
    <nav className={'micro '+(menu?'open':'')} id="mainNav" onClick={()=>show(false)} aria-label="Primary">{nav}</nav>
-   <div className="time micro"><span>Local time · <Clock/></span><Sound/></div>
+   <div className="time micro"><span>Local time · <Clock/></span></div>
    <button className="micro mobileMenu" onClick={()=>show(!menu)} aria-controls="mainNav" aria-expanded={menu}>{menu?'Close':'Menu'}</button>
    <h1>Building Sydney<br/>since 1972.</h1>
    <p>Grand Construction Group builds and renovates homes and commercial spaces across Greater Sydney.</p>
