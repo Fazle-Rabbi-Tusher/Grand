@@ -1,7 +1,7 @@
 import React,{useState,useEffect,useLayoutEffect,useRef} from 'react';
 import {createRoot} from 'react-dom/client';
 import {Frame} from './Frame.jsx';
-import {OpeningStatement,Process} from './Motion.jsx';
+import {Pool,OpeningStatement,Process,useTrack,quiet} from './Motion.jsx';
 
 const art=window.GRAND, mail='info@grandconstructiongroup.com.au';
 const services=[
@@ -51,7 +51,7 @@ function Wordmark({image=false}){
  </svg>
 }
 const pad=n=>String(n).padStart(2,'0');
-function Chapter({children,right}){return <div className="chapter micro"><span>{children}</span><span>{right}</span></div>}
+function Chapter({n,children,right}){return <div className="chapter micro"><span>{pad(n)} / 10 · {children}</span><span>{right}</span></div>}
 function Clock(){
  const format=new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Sydney',hourCycle:'h23',hour:'2-digit',minute:'2-digit'});
  const [time,set]=useState(()=>format.format(new Date()));
@@ -59,90 +59,107 @@ function Clock(){
  return <time>{time}</time>
 }
 function Cover({start}){
- const [menu,show]=useState(false);
+ const ref=useRef(null),[menu,show]=useState(false);
+ useTrack(ref,(el,b,h,reduced)=>{
+  const p=reduced?0:Math.min(1,Math.max(0,-b.top/b.height));
+  el.style.setProperty('--drift',p);
+ });
  const nav=<><a href="#gallery">Projects</a><a href="#services">Services</a><a href="#company">About</a><a href="#process">Process</a><a href="#contact">Contact</a></>;
- return <header id="home" className="cover night" data-enter onKeyDown={e=>{if(e.key==='Escape')show(false)}}>
-  <div className="coverPhoto"><img src={art.house} alt="Architectural illustration of a sandstone and timber residence at dusk" fetchPriority="high"/></div>
+ return <header id="home" className="cover night" ref={ref} onKeyDown={e=>{if(e.key==='Escape')show(false)}}>
+  <Pool/>
   <div className="grid coverTop">
    <Logo/><div className="locale micro">Sydney — NSW<br/><span>Est. 1972</span></div>
    <nav className={'micro '+(menu?'open':'')} id="mainNav" onClick={()=>show(false)} aria-label="Primary">{nav}</nav>
    <div className="time micro"><span>Local time · <Clock/></span></div>
    <button className="micro mobileMenu" onClick={()=>show(!menu)} aria-controls="mainNav" aria-expanded={menu}>{menu?'Close':'Menu'}</button>
-   <h1><span className="ln"><span>Building Sydney</span></span><span className="ln"><span>since 1972.</span></span></h1>
+   <h1>Building Sydney<br/>since 1972.</h1>
    <p>Grand Construction Group builds and renovates homes and commercial spaces across Greater Sydney.</p>
   </div>
   <div className="coverBase"><Wordmark/><button className="pill" onClick={()=>start()}>Start a project</button></div>
  </header>
 }
-// Every answer stands open: no accordion to click through.
 function Rows({items,start}){
- return <div className="rows">{items.map(([label,text])=><div className="row" key={label}>
-  <h3>{label}</h3><p>{text}</p>
-  {start&&<button className="micro line" onClick={()=>start(label)}>Ask about {label.toLowerCase()}</button>}
- </div>)}</div>
+ return <div className="rows">{items.map(([label,text])=><details key={label}>
+  <summary>{label}</summary><p>{text}</p>
+  {start&&<button className="micro line" onClick={()=>start(label)}>Request a quote</button>}
+ </details>)}</div>
 }
 
 function Office({showValues}){
  return <section className="paper division" id="company">
-  <Chapter right="Est. 1972">The company</Chapter>
+  <Chapter n={2} right="Est. 1972">The company</Chapter>
   <div className="split">
    <div><h2>Grand Construction<br/>Group.</h2>
     <p className="lead">We’re Sydney builders. Our team plans and carries out residential and commercial work, from new construction to detailed restoration.</p>
-    <button className="micro line" onClick={showValues}>Read our values</button>
+    <button className="micro line" onClick={showValues}>Our vision and values</button>
    </div>
    <div className="facts">
     <dl>{[['1972','Building since'],['100+','Workers'],['99%','Quality control pass rate']].map(([num,what])=><div key={num}><dt className="micro">{what}</dt><dd>{num}</dd></div>)}
     <div><dt className="micro">Industry membership</dt><dd><img src={art['mba-logo']} alt="Master Builders Association member"/></dd></div></dl>
-    <figure><img loading="lazy" src={art.p9} alt="Surveying equipment on a construction site"/></figure>
+    <figure><img loading="lazy" src={art.p9} alt="Surveying equipment on a construction site"/><figcaption className="micro">On site</figcaption></figure>
    </div>
   </div>
  </section>
 }
 function Services({select}){
  return <section className="night division" id="services">
-  <Chapter right="Scope of work">Services</Chapter>
-  <div className="sectionHead"><h2>What we build.<br/><span>What we look after.</span></h2><a className="micro line" href="#method">See how we work</a></div>
+  <Chapter n={3} right="Scope of work">Services</Chapter>
+  <div className="sectionHead"><h2>What we build.<br/><span>What we look after.</span></h2><a className="micro line" href="#method">How we work</a></div>
   <div className="serviceGrid">{services.map((s,i)=><article key={s.name} style={{'--i':i}}>
-   <Frame src={art[s.image]} alt={s.name} label="Details of" onClick={()=>select(i)}/>
-   <p className="meta micro">{s.tag}</p>
+   <Frame src={art[s.image]} alt={s.name} label="Details" onClick={()=>select(i)}/>
+   <div className="meta micro"><span>{pad(i+1)}</span><span>{s.tag}</span></div>
    <h3><button onClick={()=>select(i)}>{s.name}</button></h3>
    <p>{s.short}</p>
   </article>)}</div>
+  <p className="micro caption">Service illustrations</p>
  </section>
 }
 function Method({start}){
- return <section id="method" className="paper division">
-  <Chapter right="Planning to handover">Our approach</Chapter>
+ const ref=useRef(null);
+ useTrack(ref,(el,r,h,reduce)=>{
+  const percent=reduce?1:Math.max(0,Math.min(1,(h-r.top-.38*el.offsetHeight)/(.85*h)));
+  el.style.setProperty('--edge',((1-percent)*8)+'%');
+ });
+ return <section id="method" ref={ref} className="paper division">
+  <Chapter n={4} right="Planning to handover">Our approach</Chapter>
   <div className="split">
    <div><h2>How we work.</h2><p className="lead">You might have a complete set of plans or a rough sketch. We’ll help you choose a contract, set a timeline and decide who manages each stage.</p></div>
    <Rows items={delivery} start={start}/>
   </div>
-  <figure className="wideShot"><img loading="lazy" src={art.interior} alt="Design study of a renovated living room facing the harbour"/></figure>
+  <figure className="wideShot"><img loading="lazy" src={art.interior} alt="Design study of a renovated living room facing the harbour"/><figcaption className="micro">Interior study · Sydney</figcaption></figure>
  </section>
 }
 function Journal({see}){
  const [all,set]=useState(false);
  return <section className="sand division" id="gallery">
-  <Chapter right="Site photography">Projects</Chapter>
-  <div className="sectionHead"><h2>On site.</h2><button className="line micro" aria-expanded={all} onClick={()=>set(!all)}>{all?'Show fewer photos':'Show all 9 photos'}</button></div>
+  <Chapter n={5} right="Site photography">Projects</Chapter>
+  <div className="sectionHead"><h2>On site.</h2><button className="line micro" aria-expanded={all} onClick={()=>set(!all)}>{all?'Show selection':'All photos (09)'}</button></div>
   <div className="journal">{photos.slice(0,all?9:4).map(([key,name,cat],i)=>
    <article key={key} className={'piece p'+i}>
-    <Frame src={art[key]} alt={name} label="Open photo:" onClick={()=>see(i)}/>
-    <div className="meta"><h3><button onClick={()=>see(i)}>{name}</button></h3><span className="micro">{cat}</span></div>
+    <Frame src={art[key]} alt={name} onClick={()=>see(i)}/>
+    <div className="meta"><h3><button onClick={()=>see(i)}>{name}</button></h3><span className="micro">{pad(i+1)} / 09</span></div>
+    <p className="micro">{cat}</p>
    </article>)}</div>
-  {all&&<a href="#gallery" className="micro line" onClick={()=>set(false)}>Show fewer photos</a>}
+  {all&&<a href="#gallery" className="micro line" onClick={()=>set(false)}>Show selection</a>}
  </section>
 }
 
 function Build({start}){
- return <Process stamp={<Chapter right="Groundwork to handover">The build</Chapter>} start={start}/>
+ const ref=useRef(null);
+ useTrack(ref,(el,b,h,reduced)=>el.style.setProperty('--shift',reduced?'0px':(-.32*(h-b.top))+'px'));
+ return <div className="night"><div className="ticker" ref={ref} aria-hidden="true"><span>Building Sydney <em>since 1972.</em> Building Sydney <em>since 1972.</em> Building Sydney <em>since 1972.</em></span></div>
+ <Process stamp={<Chapter n={6} right="Groundwork to handover">The build</Chapter>} start={start}/></div>
 }
 function Reviews(){
+ const [index,set]=useState(0);
  return <section id="reviews" className="paper division">
-  <Chapter right="Testimonials">Clients</Chapter>
+  <Chapter n={7} right="Testimonials">Clients</Chapter>
   <div className="split">
    <h2>In their words.</h2>
-   <div className="reviews">{reviews.map(([quote,who,job])=><figure key={who}><blockquote>“{quote}”</blockquote><figcaption className="micro">{who} · {job}</figcaption></figure>)}</div>
+   <div className="review"><div aria-live="polite" key={index}><blockquote>“{reviews[index][0]}”</blockquote><p className="micro">{reviews[index][1]} · {reviews[index][2]}</p></div>
+    <div className="reviewControl"><button className="round" aria-label="Previous testimonial" onClick={()=>set((index+2)%3)}>‹</button>
+    <span className="micro">{pad(index+1)} / 03</span><button className="round" aria-label="Next testimonial" onClick={()=>set((index+1)%3)}>›</button></div>
+   </div>
   </div>
   <div className="logos">{clients.map((label,i)=><img key={label} alt={label} src={art['client-'+(i+1)]} loading="lazy"/>)}</div>
  </section>
@@ -153,12 +170,12 @@ function Questions(){
   ['What kinds of work can I enquire about?',<>Talk to us about a new home, duplex, townhouse, granny flat, extension or commercial project. We also handle property maintenance, leaks and general repairs to bathrooms, floors, walls, roofs and carpentry. <a href="#services">View services</a></>],
   ['How do I apply for a job?',<>Send your CV to <a href={'mailto:'+mail+'?subject=Job%20application'}>{mail}</a>.</>]
  ];
- return <section className="sand division" id="faq"><Chapter right="Questions & answers">FAQs</Chapter>
+ return <section className="sand division" id="faq"><Chapter n={8} right="Questions & answers">FAQs</Chapter>
  <div className="split"><h2>Before you start.</h2><Rows items={questions}/></div></section>
 }
 function Contact({start}){
  return <footer id="contact" className="night division">
-  <Chapter right="Get in touch">Contact</Chapter>
+  <Chapter n={9} right="Get in touch">Contact</Chapter>
   <div className="split">
    <div><h2>Start a project.</h2><button className="pill" onClick={()=>start()}>Get a quote</button></div>
    <address>
@@ -168,7 +185,7 @@ function Contact({start}){
     <a className="micro" href="https://grandconstructiongroup.com.au/" target="_blank" rel="noreferrer">www.grandconstructiongroup.com.au</a>
    </address>
   </div>
-  <div className="endNav micro"><span>Grand Construction Group</span><span>Sydney · <Clock/></span><a href="#process">How we build</a><a href="#home">Back to top</a></div>
+  <div className="endNav micro"><span>10 / 10 · Grand Construction Group</span><span>Sydney · <Clock/></span><a href="#process">How we build</a><a href="#home">Back to top</a></div>
   <a href="#home" className="endMark" aria-label="Grand Construction Group home"><Wordmark image/></a>
   <div className="legal micro"><span>© 2026 Grand Construction Group</span><span>Est. 1972</span></div>
  </footer>
@@ -215,9 +232,24 @@ function Enquiry({topic}){
   </div>}
  </div>
 }
+// Content eases up into place the first time it enters the viewport.
+// Nothing is hidden unless this runs, and reduced motion skips it entirely.
+const risers='.division .sectionHead,.split>*,.serviceGrid article,.piece,.wideShot,.logos,.endMark,.ruleRow';
+function useReveal(){
+ useEffect(()=>{
+  if(quiet.matches||!('IntersectionObserver' in window))return;
+  document.documentElement.classList.add('motion');
+  const seen=new IntersectionObserver(list=>list.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  const scan=()=>document.querySelectorAll(risers).forEach(el=>{if(!el.classList.contains('rise')){el.classList.add('rise');seen.observe(el)}});
+  scan();
+  const grow=new MutationObserver(scan);grow.observe(document.getElementById('root'),{childList:true,subtree:true});
+  return ()=>{seen.disconnect();grow.disconnect();document.documentElement.classList.remove('motion')}
+ },[]);
+}
 function App(){
  const [popup,setPopup]=useState(null);
  const close=()=>setPopup(null);
+ useReveal();
  const start=(topic='Quote request')=>setPopup({kind:'contact',topic});
  const see=i=>setPopup({kind:'photo',i:(i+photos.length)%photos.length});
  const i=popup?.i,selected=services[i],photo=photos[i];
@@ -226,7 +258,7 @@ function App(){
   <a href="#services" className="skip">Skip to services</a>
   <Cover start={start}/>
   <main>
-   <OpeningStatement stamp={<Chapter right="Sydney, NSW">Our work</Chapter>}/>
+   <OpeningStatement stamp={<Chapter n={1} right="Sydney, NSW">Our work</Chapter>}/>
    <Office showValues={()=>setPopup({kind:'values'})}/>
    <Services select={i=>setPopup({kind:'service',i})}/>
    <Method start={start}/>
@@ -243,8 +275,8 @@ function App(){
     <dl>{values.map(([label,text])=><div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}</dl>
    </Modal>}
   {popup?.kind==='service'&&<Modal title={selected.name} kind="serviceDetail" onClose={close}><figure>
-    <img src={art[selected.image]} alt=""/></figure>
-    <div><p className="micro">{selected.tag}</p><h2>{selected.name}.</h2>
+    <img src={art[selected.image]} alt=""/><figcaption className="micro">Illustration · {selected.tag}</figcaption></figure>
+    <div><p className="micro">Services · {pad(i+1)}</p><h2>{selected.name}.</h2>
     <p>{selected.short}</p><p>{selected.body}</p>
     <button className="pill" onClick={()=>start(selected.name)}>Request a quote</button></div></Modal>}
   {popup?.kind==='photo'&&<Modal kind="lightbox" title="Site photography" onClose={close} keys={e=>{if(e.key==='ArrowLeft')see(i-1);if(e.key==='ArrowRight')see(i+1)}}>
