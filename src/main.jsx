@@ -44,7 +44,7 @@ function Wordmark({image=false}){
    <path d="M0 240V12Q0 0 12 0H79L133 114V0H204V228Q204 240 192 240H125L71 128V240Z" transform="translate(652)"/>
    <path d="M0 240V0H143Q198 0 198 55V185Q198 240 143 240ZM79 64V176H119V64Z" transform="translate(870)"/>
   </g>;
- const gold=<linearGradient id="richGold" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stopColor="#f0d38a"/><stop offset=".45" stopColor="#d0a143"/><stop offset="1" stopColor="#9c7128"/></linearGradient>;
+ const gold=<linearGradient id="richGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fbe6a8"/><stop offset=".3" stopColor="#efc96f"/><stop offset=".49" stopColor="#cf9d40"/><stop offset=".55" stopColor="#b4832d"/><stop offset=".78" stopColor="#d9ad55"/><stop offset="1" stopColor="#f4d68c"/></linearGradient>;
  return <svg className="wordmark" viewBox="0 0 1068 240" role="img" aria-label="Grand">
  {image?<><defs><mask id="grandPhoto">{letters}</mask></defs>
  <image href={art.house} width="1068" height="240" preserveAspectRatio="xMidYMid slice" mask="url(#grandPhoto)"/></>:<><defs>{gold}</defs>{letters}</>}
