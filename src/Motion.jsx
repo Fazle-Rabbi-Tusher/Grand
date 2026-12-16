@@ -1,5 +1,4 @@
 import React,{useEffect,useLayoutEffect,useRef} from 'react';
-import * as T from 'three';
 const art=window.GRAND,clamp=n=>Math.max(0,Math.min(1,n)),ease=n=>n*n*(3-2*n);
 export const quiet=matchMedia('(prefers-reduced-motion:reduce)');
 // One damped copy of the scroll position drives every scroll-linked effect.
@@ -33,82 +32,6 @@ export function useTrack(ref,update){
  },[]);
 }
 
-// A shallow surface below the terrace catches the evening light. Its projected
-// tangent planes respond to the local wave height and to a passing pointer.
-export function Pool(){
- const ref=useRef(null);
- useEffect(()=>{
-  const host=ref.current,canvas=host.querySelector('canvas'),img=host.querySelector('img');
-  if(quiet.matches||!canvas.getContext('webgl2',{alpha:true}))return;
-  const renderer=new T.WebGLRenderer({canvas,alpha:true,powerPreference:'low-power'});
-  const scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.01,10);camera.position.z=2;
-  const env=new T.Texture(img);env.colorSpace=T.SRGBColorSpace;
-  const uniforms={pool:{value:env},clock:{value:0},touch:{value:new T.Vector3(-1,-1,-100)},crop:{value:new T.Vector2(1,1)}};
-  const water=new T.Mesh(new T.PlaneGeometry(2,2,138,52),new T.ShaderMaterial({
-    transparent:true,uniforms,
-    vertexShader:`varying vec2 coord;
-    uniform float clock;
-    void main(){
-      coord=uv;
-      float wave=sin(18.*uv.x+clock)*cos(51.*uv.y+clock*.6);
-      vec3 p=position;p.z+=.003*wave;
-      gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
-    }`,
-    fragmentShader:`varying vec2 coord;
-    uniform sampler2D pool;
-    uniform vec2 crop;
-    uniform float clock;
-    uniform vec3 touch;
-    float surface(vec2 p,float t){
-     float r=distance(p,touch.xy);
-     float age=max(0.,t-touch.z);
-     float echo=sin(r*130.-age*11.)*exp(-age*1.8-abs(r-age*.14)*29.);
-     return .36*sin(94.*p.y+11.*p.x+t*1.25)+.21*cos(183.*p.y+sin(15.*p.x+t))
-       +.13*cos(336.*p.y-9.*p.x+1.7*t)+.19*sin(p.y*63.-p.x*19.+t*.71)+echo;
-    }
-    void main(){
-     vec2 p=(coord-.5)*crop+.5;
-     float depth=.356-p.y;
-     if(depth<0.)discard;
-     float h=surface(p,clock);
-     vec2 slope=vec2(surface(p+vec2(.003,0.),clock)-h,surface(p+vec2(0.,.001),clock)-h);
-     vec3 N=normalize(vec3(-slope.x,.49,-slope.y));
-     vec3 R=reflect(normalize(vec3(0.,-.37,-1.)),N);
-     vec2 reflected=vec2(p.x,.357+depth*.83)+vec2(R.x*.09,R.z*.034+h*.032);
-     vec3 dusk=texture2D(pool,reflected).rgb;
-     vec3 glint=vec3(1.,.74,.32)*pow(max(0.,dot(N,normalize(vec3(.03,.96,-.31)))),78.)*.12;
-     gl_FragColor=vec4(dusk*.67+glint,smoothstep(0.,.045,depth)*.43);
-     #include <colorspace_fragment>
-    }`
-  }));
-  scene.add(water);
-  function measure(){
-   const {clientWidth:w,clientHeight:h}=host,ar=w/h,ia=img.naturalWidth/img.naturalHeight;
-   if(!ia)return;
-   renderer.setSize(Math.min(w,1700),Math.min(h,960),false);
-   uniforms.crop.value.set(Math.min(ar/ia,1),Math.min(ia/ar,1));env.needsUpdate=true
-  }
-  const ro=new ResizeObserver(measure);ro.observe(host);
-  const pointer=e=>{const box=host.getBoundingClientRect(),c=uniforms.crop.value;
-   uniforms.touch.value.set(((e.clientX-box.left)/box.width-.5)*c.x+.5,(.5-(e.clientY-box.top)/box.height)*c.y+.5,uniforms.clock.value)};
-  host.parentElement.addEventListener('pointermove',pointer,{passive:true});
-  let frame,last=0,visible=false;
-  function render(t){
-   if(!visible||document.hidden)return;
-   if(t-last>=40&&!quiet.matches&&img.complete&&img.naturalWidth){
-    last=t;uniforms.clock.value=t*.001;renderer.render(scene,camera)
-   }
-   frame=requestAnimationFrame(render);
-  }
-  const kick=()=>{cancelAnimationFrame(frame);if(visible&&!document.hidden)frame=requestAnimationFrame(render)};
-  const io=new IntersectionObserver(([record])=>{visible=record.isIntersecting;kick()});
-  io.observe(host);document.addEventListener('visibilitychange',kick);
-  img.addEventListener('load',measure);measure();
-  return ()=>{cancelAnimationFrame(frame);ro.disconnect();io.disconnect();renderer.dispose();water.geometry.dispose();water.material.dispose();env.dispose();img.removeEventListener('load',measure);document.removeEventListener('visibilitychange',kick);host.parentElement?.removeEventListener('pointermove',pointer)};
- },[]);
- return <div ref={ref} className="coverPhoto"><img src={art.house} alt="Architectural illustration of a sandstone and timber residence at dusk" fetchPriority="high"/><canvas aria-hidden="true"/></div>
-}
-
 export function OpeningStatement({stamp}){
  const ref=useRef(null);
  useTrack(ref,(el,r,h,reduce)=>{
@@ -131,7 +54,7 @@ export function OpeningStatement({stamp}){
     <div className="ruleRow"><p className="micro">Residential &amp; commercial<br/><span>Across Greater Sydney</span></p><p>From a leaking bathroom to a new townhouse development, we plan the work around your brief, your budget and the day you need it finished.</p></div>
    </div>
    <div className="portal" aria-hidden="true"><img src={art.courtyard} alt=""/></div>
-   <div className="portalText"><div className="micro">Design &amp; build <span>Greater Sydney</span></div><h2>A home begins<br/>with a conversation.</h2><div className="micro">Planning &nbsp; · &nbsp; Materials &nbsp; · &nbsp; Construction<span>Design study</span></div></div>
+   <div className="portalText"><h2>A home begins<br/>with a conversation.</h2></div>
   </div>
  </section>
 }
@@ -157,7 +80,6 @@ export function Process({stamp,start}){
   if(active!==current.current){
    current.current=active;
    el.querySelectorAll('[data-stage]').forEach(node=>node.classList.toggle('on',+node.dataset.stage===active));
-   el.querySelector('.stageNow').textContent=stages[active][1];
   }
   pin.style.setProperty('--t',t);
  });
@@ -172,7 +94,6 @@ export function Process({stamp,start}){
    </div>
    <div className="processImage" aria-hidden="true">
     {stages.map(([key,name],i)=><div className="layer" key={key} style={{'--p':i?0:1}}><img src={art[key]} alt="" decoding="async"/></div>)}
-    <span className="stageNow micro">{stages[0][1]}</span>
     <i className="processBar"/>
    </div>
   </div>
