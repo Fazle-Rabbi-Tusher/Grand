@@ -1,0 +1,19 @@
+{
+  "name": "grand-construction-sydney",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "build:web": "node build.cjs --web",
+    "dev": "node build.cjs --serve",
+    "frames": "node render-frames.cjs"
+  },
+  "dependencies": {
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.11"
+  }
+}
