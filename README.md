@@ -24,6 +24,8 @@ Open [the local preview](http://127.0.0.1:4173). The development script rebuilds
 
 Every push to `main` runs `.github/workflows/pages.yml`. The workflow builds `npm run build:web` and publishes the `web/` folder to the `gh-pages` branch. GitHub Pages serves that branch at https://fazle-rabbi-tusher.github.io/Grand/.
 
+Vercel reads `vercel.json`: it runs `npm ci` and `npm run build:web`, then serves the `web/` folder. Import the repository with the framework preset set to **Other**, and leave the build and output settings empty so `vercel.json` applies.
+
 ## Where to edit
 
 - `src/main.jsx` contains the company information, work types, photo captions, project enquiries, the SVG lettering, the ten sections and the scroll reveal.
