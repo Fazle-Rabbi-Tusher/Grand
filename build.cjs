@@ -17,7 +17,7 @@ function build(){
  const sources = Object.fromEntries(fs.readdirSync(path.join(__dirname,'assets')) .filter(n=>!['hero.webp','old0.jpg','old3.jpg'].includes(n)).filter(n=>/\.(webp|jpg|png)$/.test(n)).map(n=>[path.parse(n).name,media(n)]));
  const js = esbuild.buildSync({absWorkingDir:__dirname,entryPoints:['./src/main.jsx'],jsx:'automatic',bundle:true,write:false,format:'iife',target:'es2020',minify:true,legalComments:'none',define:{'process.env.NODE_ENV':'"production"'}}).outputFiles[0].text;
  const css=read('src/layout.css').replace(/@asset\((.*?)\)/g,(_,file)=>'url("'+media(file)+'")');
- const licences=['three','react','react-dom','scheduler'].map(name=>name+'\n'+read('node_modules/'+name+'/LICENSE')).concat(['dmsans','ibmplexmono','instrumentserif'].map(n=>read('assets/'+n+'.txt')));
+ const licences=['three','react','react-dom','scheduler'].map(name=>name+'\n'+read('node_modules/'+name+'/LICENSE')).concat(['dmsans','instrumentserif'].map(n=>read('assets/'+n+'.txt')));
  const result=`<!doctype html>
 <html lang="en-AU">
 <head>
