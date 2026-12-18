@@ -22,6 +22,7 @@
   --cream: #fffef9;
   --sand: #e3c7a6;
   --gold: #deb84e;
+  --button-radius: 8px;
   --rule: #28272238;
   --muted: #595a52;
   --g: clamp(22px, 5.1vw, 140px);
@@ -172,7 +173,7 @@ em {
 .pill,
 .round {
   justify-content: center;
-  border-radius: 99px;
+  border-radius: var(--button-radius);
   flex: none;
 }
 .pill {
@@ -279,7 +280,6 @@ address a:hover {
 .identity,
 .mast nav,
 .heroFoot,
-.progress,
 .scrollLink {
   display: flex;
   align-items: center;
@@ -401,7 +401,7 @@ h1 em {
   left: 5%;
   padding: 0 20px 0 12px;
   background: var(--ink);
-  border-radius: 99px;
+  border-radius: var(--button-radius);
 }
 .cover .explore {
   background: #16171520;
@@ -409,37 +409,15 @@ h1 em {
   color: inherit;
 }
 .cover .explore:hover,
-.cover .round:hover,
 .lightbox .round:hover {
   background: var(--cream);
   color: var(--ink);
 }
 .heroFoot {
-  justify-content: space-between;
   padding: 0 0 clamp(30px, 5.6svh, 75px);
 }
-.progress {
-  gap: 15px;
-  margin-right: 20px;
-  font-size: 14px;
-  letter-spacing: 0.03em;
-  font-variant-numeric: tabular-nums;
-}
-.progress div {
-  width: clamp(90px, 9vw, 180px);
-  height: 2px;
-  background: #ffffff55;
-}
-.progress i {
-  display: block;
-  height: 100%;
-  background: white;
-  transition: transform 0.65s var(--ease);
-}
-.progress span:last-child {
-  opacity: 0.75;
-}
 .scrollLink {
+  min-height: 48px;
   gap: 13px;
   font-size: 11px;
   letter-spacing: 0.15em;
@@ -528,7 +506,7 @@ h1 em {
 }
 .filters button {
   padding: 10px 15px;
-  border-radius: 40px;
+  border-radius: var(--button-radius);
   font-size: 14px;
   font-weight: 500;
 }
@@ -569,7 +547,7 @@ h1 em {
   display: flex;
   align-items: center;
   gap: 12px;
-  border-radius: 60px;
+  border-radius: var(--button-radius);
   padding: 11px 17px;
   background: var(--cream);
   opacity: 0;
@@ -863,7 +841,7 @@ dialog::backdrop {
   padding: 10px clamp(10px, 1.4vw, 20px);
   font-size: clamp(13px, 1.4vw, 16px);
   font-weight: 550;
-  border-radius: 40px;
+  border-radius: var(--button-radius);
   line-height: 1.45;
 }
 .filmChoices button:hover {
@@ -1287,10 +1265,11 @@ textarea:focus {
   .backdrop:after {
     background:
       linear-gradient(90deg, #0e0e0d8a, #0f0f0e12),
-      linear-gradient(#10100f9e, transparent 25%, #13141338 48%, transparent 75%, #10100fc2);
+      linear-gradient(#10100f9e, transparent 25%, #13141338 48%, #10100f80 80%, #10100fc2);
   }
   .introCopy {
-    padding: 50px 0 68px;
+    margin-top: auto;
+    padding: 40px 0 clamp(16px, 3.5svh, 36px);
   }
   .introCopy .label {
     font-size: 9px;
@@ -1310,7 +1289,7 @@ textarea:focus {
     font-size: 1.32em;
   }
   .heroActions {
-    margin-top: 32px;
+    margin-top: clamp(44px, 38svh - 158px, 156px);
     column-gap: 16px;
   }
   .watch {
@@ -1329,18 +1308,11 @@ textarea:focus {
   .scrollLink {
     font-size: 0;
     gap: 0;
-    height: 44px;
+    min-height: 44px;
+    min-width: 44px;
   }
   .heroFoot {
     padding-bottom: 28px;
-  }
-  .progress {
-    margin-right: 8px;
-    gap: 10px;
-    font-size: 13px;
-  }
-  .progress div {
-    width: 18vw;
   }
   .round {
     width: 44px;
@@ -1411,6 +1383,19 @@ textarea:focus {
   }
   .endNav a:last-child {
     font-size: 14px;
+  }
+}
+@media (max-width: 345px) {
+  .cover .explore {
+    padding-inline: 9px;
+    font-size: 13px;
+    gap: 5px;
+  }
+  .cover .explore svg {
+    width: 16px;
+  }
+  .heroActions {
+    column-gap: 9px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {

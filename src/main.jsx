@@ -155,6 +155,12 @@ function Cover({ start, watch }) {
   const toggle = useRef(null),
     touch = useRef(null);
   const move = (delta) => setIndex((i) => (i + delta + slides.length) % slides.length);
+  useEffect(() => {
+    if (menu || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Restart the five-second interval after a swipe or keyboard change.
+    const timer = setTimeout(() => setIndex((index + 1) % slides.length), 5000);
+    return () => clearTimeout(timer);
+  }, [index, menu]);
   function closeMenu() {
     show(false);
     toggle.current.focus();
@@ -180,7 +186,7 @@ function Cover({ start, watch }) {
       }}
     >
       <div className="backdrop">
-        {slides.map(([key, name], i) => (
+        {slides.map(([key], i) => (
           <img
             key={key}
             className={i === index ? 'active' : ''}
@@ -244,24 +250,6 @@ function Cover({ start, watch }) {
           <Arrow angle={90} />
           Scroll to discover
         </a>
-        <div className="controls">
-          <div className="progress" aria-live="polite" aria-atomic="true">
-            <span className="sr">{slides[index][1]}, concept </span>
-            {pad(index + 1)}
-            <div>
-              <i
-                style={{ width: 100 / slides.length + '%', transform: 'translateX(' + 100 * index + '%)' }}
-              />
-            </div>
-            <span>{pad(slides.length)}</span>
-          </div>
-          <button className="round" aria-label="Previous concept" onClick={() => move(-1)}>
-            <Arrow angle={180} />
-          </button>
-          <button className="round" aria-label="Next concept" onClick={() => move(1)}>
-            <Arrow />
-          </button>
-        </div>
       </div>
     </header>
   );

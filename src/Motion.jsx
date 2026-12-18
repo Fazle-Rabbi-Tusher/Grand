@@ -47,7 +47,7 @@ export function WatchBuild({ onClick }) {
   return (
     <button className="watch" onClick={onClick} aria-haspopup="dialog">
       <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-        <circle cx="14" cy="14" r="13" stroke="currentColor" />
+        <rect x="1" y="1" width="26" height="26" rx="6" stroke="currentColor" />
         <path fill="currentColor" d="M11 9l8 5-8 5z" />
       </svg>
       Watch the build
