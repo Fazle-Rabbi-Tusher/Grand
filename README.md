@@ -1,6 +1,6 @@
 # Grand Construction Group · React edition
 
-The homepage slider, service panels, gallery and construction stages use twelve AI-generated concept images. The original site images are excluded from the build.
+The homepage slider, service panels, gallery and construction stages use fourteen AI-generated concept images. The original site images are excluded from the build.
 
 ## Preview the site
 
@@ -28,10 +28,10 @@ Vercel reads `vercel.json`: it runs `npm ci` and `npm run build:web`, then serve
 
 ## Where to edit
 
-- `src/main.jsx` contains the company information, work types, photo captions, project enquiries, the SVG lettering, the ten sections and the scroll reveal.
-- `src/Motion.jsx` controls the damped scroll tracking shared by every scroll effect, the expanding photo and the five-stage build sequence (edit `stages` to change its photos and text).
-- `src/Frame.jsx` is the photo frame used by services and projects. Its hover is pure CSS (a slow zoom, a soft shade and a rising label) in `src/layout.css`.
-- `src/layout.css` defines typography, responsive layouts, colours, easing tokens (`--ease`, `--soft`) and reduced-motion rules.
+- `src/main.jsx` contains the company information, work types, photo captions, project enquiries, the SVG monogram and the gallery filters.
+- `src/Motion.jsx` controls section reveals and the interactive five-stage build sequence (edit `stages` to change its photos and text).
+- `src/Frame.jsx` is the photo frame used by the project gallery. Its hover is pure CSS (a slow zoom and a rising label) in `src/layout.css`.
+- `src/layout.css` defines typography, responsive layouts, colours, motion easing (`--ease`) and reduced-motion rules.
 - `Image-credits.txt` includes the image provenance. Typeface licences are in assets. The built page includes these credits and dependency licences.
 
 ## Before public use
