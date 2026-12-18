@@ -14,15 +14,17 @@ const media = f => {
   return 'data:'+type+';base64,'+fs.readFileSync(path.join(__dirname,'assets',f)).toString('base64');
 };
 function build(){
- const sources = Object.fromEntries(fs.readdirSync(path.join(__dirname,'assets')) .filter(n=>!['hero.webp','old0.jpg','old3.jpg'].includes(n)).filter(n=>/\.(webp|jpg|png)$/.test(n)).map(n=>[path.parse(n).name,media(n)]));
+ const files = fs.readdirSync(path.join(__dirname,'assets')).filter(n=>/\.(jpg|png)$/.test(n));
+ const concepts = fs.readdirSync(path.join(__dirname,'assets/concepts')).filter(n=>n.endsWith('.webp')).map(n=>'concepts/'+n);
+ const sources = Object.fromEntries([...files,...concepts].map(n=>[path.parse(n).name,media(n)]));
  const js = esbuild.buildSync({absWorkingDir:__dirname,entryPoints:['./src/main.jsx'],jsx:'automatic',bundle:true,write:false,format:'iife',target:'es2020',minify:true,legalComments:'none',define:{'process.env.NODE_ENV':'"production"'}}).outputFiles[0].text;
  const css=read('src/layout.css').replace(/@asset\((.*?)\)/g,(_,file)=>'url("'+media(file)+'")');
- const licences=['three','react','react-dom','scheduler'].map(name=>name+'\n'+read('node_modules/'+name+'/LICENSE')).concat(['dmsans','instrumentserif'].map(n=>read('assets/'+n+'.txt')));
+ const licences=['react','react-dom','scheduler'].map(name=>name+'\n'+read('node_modules/'+name+'/LICENSE')).concat(['dmsans','instrumentserif'].map(n=>read('assets/'+n+'.txt')));
  const result=`<!doctype html>
 <html lang="en-AU">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0d0d0d">
+<meta name="theme-color" content="#202320">
 <title>Grand Construction Group — Sydney builders since 1972</title>
 <meta name="description" content="Residential and commercial construction, renovation, restoration and property maintenance across Greater Sydney. Talk to the team at Grand Construction Group.">
 <link rel="icon" href="${sources['cropped-gcg-gold-192x192']}">

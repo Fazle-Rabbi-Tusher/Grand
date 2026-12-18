@@ -1,14 +1,14 @@
 import React,{useState,useEffect,useLayoutEffect,useRef} from 'react';
 import {createRoot} from 'react-dom/client';
 import {Frame} from './Frame.jsx';
-import {Pool,OpeningStatement,Process,useTrack,quiet} from './Motion.jsx';
+import {OpeningStatement,Process,useTrack,quiet} from './Motion.jsx';
 
 const art=window.GRAND, mail='info@grandconstructiongroup.com.au';
 const services=[
- {name:'New homes',image:'courtyard',tag:'Residential',short:'Houses, duplexes, townhouses and granny flats.',body:'We work with your plans or bring design and construction together under one contract. We coordinate the trades from site preparation and structural work through to the last coat of paint.'},
- {name:'Commercial builds',image:'studio',tag:'Commercial',short:'Structural steel, metalwork, fencing, skylights and domes.',body:'We plan delivery around your site and business. Our team coordinates structural steel and custom metalwork, including fences and overhead glazing for commercial spaces.'},
- {name:'Renovations',image:'interior',tag:'Restoration',short:'Extensions, renovations and detailed restoration work.',body:'We help you decide what to keep and what to change. Our trades cover carpentry, flooring, tiling, rendering and painting, from one room to an entire property.'},
- {name:'Repairs & care',image:'materials',tag:'Maintenance',short:'Property maintenance, bathroom repairs and leaks.',body:'Tell us what has gone wrong and where. We look after residential properties and handle general building repairs including roofs, walls, floors and carpentry, as well as other repair work.'}
+ {name:'New homes',image:'residence',tag:'Residential',short:'Houses, duplexes, townhouses and granny flats.',body:'We work with your plans or bring design and construction together under one contract. We coordinate the trades from site preparation and structural work through to the last coat of paint.'},
+ {name:'Commercial builds',image:'steel',tag:'Commercial',short:'Structural steel, metalwork, fencing, skylights and domes.',body:'We plan delivery around your site and business. Our team coordinates structural steel and custom metalwork, including fences and overhead glazing for commercial spaces.'},
+ {name:'Renovations',image:'kitchen',tag:'Restoration',short:'Extensions, renovations and detailed restoration work.',body:'We help you decide what to keep and what to change. Our trades cover carpentry, flooring, tiling, rendering and painting, from one room to an entire property.'},
+ {name:'Repairs & care',image:'brick',tag:'Maintenance',short:'Property maintenance, bathroom repairs and leaks.',body:'Tell us what has gone wrong and where. We look after residential properties and handle general building repairs including roofs, walls, floors and carpentry, as well as other repair work.'}
 ];
 const delivery=[
  ['Design and build','We can coordinate the design and build under one contract. We work through your brief, architectural plans and materials before construction, with turnkey delivery available.'],
@@ -16,8 +16,18 @@ const delivery=[
  ['Project management','Bring us in at any stage, on projects large or small. We coordinate trades, manage schedules and design decisions, and check the value of proposed changes against your budget.']
 ];
 const photos=[
- ['p8','Residential façade','Building'],['p4','Scaffolding and crane','Equipment'],['p6','Timber floor framing','Building'],['p3','Brickwork in progress','Building'],
- ['p2','Slab reinforcement','Groundworks'],['p1','Excavation','Equipment'],['p0','Driveway preparation','Groundworks'],['p5','Mobile crane','Equipment'],['p7','Site preparation in Cologne','Groundworks']
+ ['residence','Timber and sandstone home','New homes'],
+ ['dining','Indoor dining terrace','Renovations'],
+ ['kitchen','Monochrome kitchen','Renovations'],
+ ['light','Crystal stairwell lighting','Interiors'],
+ ['pool','Concrete pool shell','Construction'],
+ ['paving','Patterned paving','Landscaping'],
+ ['steel','Structural steelwork','Construction'],
+ ['banquette','Built-in seating','Interiors'],
+ ['driveway','Decorative driveway','Landscaping'],
+ ['brick','Brickwork and framing','Construction'],
+ ['foundation','Slab reinforcement','Groundworks'],
+ ['excavation','Site preparation','Groundworks']
 ];
 const clients=['Conversion Framework','ClickCenter','Health and People','Network Solutions','Digitalside','Switch Technologies'];
 const reviews=[['We are extremely happy with the end result…','F & J Ricotta','Home renovation'],['The service that you provided was second to none.','A & M Martin','Changing builders'],['We have no hesitation to recommend…','R & A Flores','New home']];
@@ -36,19 +46,15 @@ function Logo(){
  <span>Grand<span>Construction Group</span></span></a>
 }
 // Original architectural lettering, drawn as a single five-bay wordmark.
-function Wordmark({image=false}){
- const letters=<g fill={image?'white':'url(#richGold)'} fillRule="evenodd">
+function Wordmark(){
+ const letters=<g fill="currentColor" fillRule="evenodd">
    <path d="M42 0H158Q200 0 200 44V93H121V66H80V174H122V153H102V111H200V197Q200 240 158 240H42Q0 240 0 197V44Q0 0 42 0Z"/>
    <path d="M0 240V12Q0 0 12 0H157Q199 0 199 43V102Q199 130 171 141L205 240H120L91 154H79V240ZM79 59V103H118V59Z" transform="translate(214)"/>
    <path d="M0 240L32 26Q36 0 61 0H145Q171 0 174 26L207 240H126L123 202H83L80 240ZM90 147H116L107 64H99Z" transform="translate(432)"/>
    <path d="M0 240V12Q0 0 12 0H79L133 114V0H204V228Q204 240 192 240H125L71 128V240Z" transform="translate(652)"/>
    <path d="M0 240V0H143Q198 0 198 55V185Q198 240 143 240ZM79 64V176H119V64Z" transform="translate(870)"/>
   </g>;
- const gold=<linearGradient id="richGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fbe6a8"/><stop offset=".3" stopColor="#efc96f"/><stop offset=".49" stopColor="#cf9d40"/><stop offset=".55" stopColor="#b4832d"/><stop offset=".78" stopColor="#d9ad55"/><stop offset="1" stopColor="#f4d68c"/></linearGradient>;
- return <svg className="wordmark" viewBox="0 0 1068 240" role="img" aria-label="Grand">
- {image?<><defs><mask id="grandPhoto">{letters}</mask></defs>
- <image href={art.house} width="1068" height="240" preserveAspectRatio="xMidYMid slice" mask="url(#grandPhoto)"/></>:<><defs>{gold}</defs>{letters}</>}
- </svg>
+ return <svg className="wordmark" viewBox="0 0 1068 240" role="img" aria-label="Grand">{letters}</svg>
 }
 const pad=n=>String(n).padStart(2,'0');
 function Chapter({n,children,right}){return <div className="chapter micro"><span>{pad(n)} / 10 · {children}</span><span>{right}</span></div>}
@@ -58,24 +64,35 @@ function Clock(){
  useEffect(()=>{let key=setInterval(()=>set(format.format(new Date())),10000);return()=>clearInterval(key)},[]);
  return <time>{time}</time>
 }
+function Arrow({angle=0}){
+ return <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" style={{transform:'rotate('+angle+'deg)'}}><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+}
 function Cover({start}){
- const ref=useRef(null),[menu,show]=useState(false);
- useTrack(ref,(el,b,h,reduced)=>{
-  const p=reduced?0:Math.min(1,Math.max(0,-b.top/b.height));
-  el.style.setProperty('--drift',p);
- });
- const nav=<><a href="#gallery">Projects</a><a href="#services">Services</a><a href="#company">About</a><a href="#process">Process</a><a href="#contact">Contact</a></>;
- return <header id="home" className="cover night" ref={ref} onKeyDown={e=>{if(e.key==='Escape')show(false)}}>
-  <Pool/>
-  <div className="grid coverTop">
-   <Logo/><div className="locale micro">Sydney — NSW<br/><span>Est. 1972</span></div>
-   <nav className={'micro '+(menu?'open':'')} id="mainNav" onClick={()=>show(false)} aria-label="Primary">{nav}</nav>
-   <div className="time micro"><span>Local time · <Clock/></span></div>
-   <button className="micro mobileMenu" onClick={()=>show(!menu)} aria-controls="mainNav" aria-expanded={menu}>{menu?'Close':'Menu'}</button>
-   <h1>Building Sydney<br/>since 1972.</h1>
-   <p>Grand Construction Group builds and renovates homes and commercial spaces across Greater Sydney.</p>
+ const [menu,show]=useState(false),[index,setIndex]=useState(0);
+ const slides=photos.slice(0,3);
+ const move=delta=>setIndex(i=>(i+delta+slides.length)%slides.length);
+ return <header id="home" className="cover night" onKeyDown={e=>{if(e.key==='Escape')show(false)}}>
+  <div className="backdrop">{slides.map(([key,name],i)=><img key={key} className={i===index?'active':''} src={art[key]} fetchPriority={i?'low':'high'} alt="" />)}</div>
+  <div className="mast">
+   <Logo/>
+   <button className="menuToggle" onClick={()=>show(!menu)} aria-controls="mainNav" aria-expanded={menu}>{menu?'Close':'Menu'}</button>
+   <nav className={menu?'open':''} id="mainNav" onClick={()=>show(false)} aria-label="Primary">
+    <a href="#company">About</a><a href="#services">Services</a><a href="#gallery">Projects</a><a href="#process">Process</a><a href="#contact">Contact</a>
+   </nav>
+   <button className="pill quote" onClick={()=>{show(false);start()}}>Get a quote</button>
   </div>
-  <div className="coverBase"><Wordmark/><button className="pill" onClick={()=>start()}>Start a project</button></div>
+  <div className="introCopy">
+   <div className="eyebrow micro">Sydney, NSW</div>
+   <h1>Building Sydney<br/><span>since 1972.</span></h1>
+   <p>Residential and commercial construction, renovations and repairs across Greater Sydney.</p>
+   <div className="actions"><a className="pill" href="#gallery">View projects</a><a className="secondary" href="#services">Our services <Arrow angle={90}/></a></div>
+  </div>
+  <div className="heroFoot">
+   <button className="round" aria-label="Previous concept" onClick={()=>move(-1)}><Arrow angle={180}/></button>
+   <button className="round" aria-label="Next concept" onClick={()=>move(1)}><Arrow/></button>
+   <div className="progress micro" aria-live="polite" aria-label={slides[index][1]}>{pad(index+1)}<span><i style={{width:100*(index+1)/slides.length+'%'}}/></span>{pad(slides.length)}</div>
+   <a className="scrollLink micro" href="#work">Scroll to explore <Arrow angle={90}/></a>
+  </div>
  </header>
 }
 function Rows({items,start}){
@@ -96,7 +113,7 @@ function Office({showValues}){
    <div className="facts">
     <dl>{[['1972','Building since'],['100+','Workers'],['99%','Quality control pass rate']].map(([num,what])=><div key={num}><dt className="micro">{what}</dt><dd>{num}</dd></div>)}
     <div><dt className="micro">Industry membership</dt><dd><img src={art['mba-logo']} alt="Master Builders Association member"/></dd></div></dl>
-    <figure><img loading="lazy" src={art.p9} alt="Surveying equipment on a construction site"/><figcaption className="micro">On site</figcaption></figure>
+    <figure><img loading="lazy" src={art.foundation} alt="Preparing formwork for a concrete slab"/><figcaption className="micro">Groundworks concept</figcaption></figure>
    </div>
   </div>
  </section>
@@ -126,18 +143,18 @@ function Method({start}){
    <div><h2>How we work.</h2><p className="lead">You might have a complete set of plans or a rough sketch. We’ll help you choose a contract, set a timeline and decide who manages each stage.</p></div>
    <Rows items={delivery} start={start}/>
   </div>
-  <figure className="wideShot"><img loading="lazy" src={art.interior} alt="Design study of a renovated living room facing the harbour"/><figcaption className="micro">Interior study · Sydney</figcaption></figure>
+  <figure className="wideShot"><img loading="lazy" src={art.dining} alt="Design study of a dining room with timber ceiling"/><figcaption className="micro">Interior study · Sydney</figcaption></figure>
  </section>
 }
 function Journal({see}){
  const [all,set]=useState(false);
  return <section className="sand division" id="gallery">
-  <Chapter n={5} right="Site photography">Projects</Chapter>
-  <div className="sectionHead"><h2>On site.</h2><button className="line micro" aria-expanded={all} onClick={()=>set(!all)}>{all?'Show selection':'All photos (09)'}</button></div>
-  <div className="journal">{photos.slice(0,all?9:4).map(([key,name,cat],i)=>
-   <article key={key} className={'piece p'+i}>
+  <Chapter n={5} right="AI design concepts">Projects</Chapter>
+  <div className="sectionHead"><h2>Project concepts.</h2><button className="line micro" aria-expanded={all} onClick={()=>set(!all)}>{all?'Show selection':'All images ('+pad(photos.length)+')'}</button></div>
+  <div className="journal">{photos.slice(0,all?photos.length:6).map(([key,name,cat],i)=>
+   <article key={key} className={"piece "+key}>
     <Frame src={art[key]} alt={name} onClick={()=>see(i)}/>
-    <div className="meta"><h3><button onClick={()=>see(i)}>{name}</button></h3><span className="micro">{pad(i+1)} / 09</span></div>
+    <div className="meta"><h3><button onClick={()=>see(i)}>{name}</button></h3><span className="micro">{pad(i+1)} / {pad(photos.length)}</span></div>
     <p className="micro">{cat}</p>
    </article>)}</div>
   {all&&<a href="#gallery" className="micro line" onClick={()=>set(false)}>Show selection</a>}
@@ -186,7 +203,7 @@ function Contact({start}){
    </address>
   </div>
   <div className="endNav micro"><span>10 / 10 · Grand Construction Group</span><span>Sydney · <Clock/></span><a href="#process">How we build</a><a href="#home">Back to top</a></div>
-  <a href="#home" className="endMark" aria-label="Grand Construction Group home"><Wordmark image/></a>
+  <a href="#home" className="endMark" aria-label="Grand Construction Group home"><Wordmark/></a>
   <div className="legal micro"><span>© 2026 Grand Construction Group</span><span>Est. 1972</span></div>
  </footer>
 }
@@ -279,9 +296,9 @@ function App(){
     <div><p className="micro">Services · {pad(i+1)}</p><h2>{selected.name}.</h2>
     <p>{selected.short}</p><p>{selected.body}</p>
     <button className="pill" onClick={()=>start(selected.name)}>Request a quote</button></div></Modal>}
-  {popup?.kind==='photo'&&<Modal kind="lightbox" title="Site photography" onClose={close} keys={e=>{if(e.key==='ArrowLeft')see(i-1);if(e.key==='ArrowRight')see(i+1)}}>
+  {popup?.kind==='photo'&&<Modal kind="lightbox" title="AI design concepts" onClose={close} keys={e=>{if(e.key==='ArrowLeft')see(i-1);if(e.key==='ArrowRight')see(i+1)}}>
     <img alt={photo[1]} src={art[photo[0]]} onTouchStart={e=>touch.current=e.touches[0].clientX} onTouchEnd={e=>{const dx=e.changedTouches[0].clientX-touch.current;if(Math.abs(dx)>64)see(i+(dx<0?1:-1))}}/>
-    <div><button className="round" aria-label="Previous photo" onClick={()=>see(i-1)}>‹</button><span aria-live="polite">{photo[1]}<small className="micro">{pad(i+1)} / 09</small></span><button className="round" aria-label="Next photo" onClick={()=>see(i+1)}>›</button></div>
+    <div><button className="round" aria-label="Previous photo" onClick={()=>see(i-1)}>‹</button><span aria-live="polite">{photo[1]}<small className="micro">{pad(i+1)} / {pad(photos.length)}</small></span><button className="round" aria-label="Next photo" onClick={()=>see(i+1)}>›</button></div>
    </Modal>}
  </>;
 }
