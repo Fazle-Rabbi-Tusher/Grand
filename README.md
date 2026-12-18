@@ -28,7 +28,8 @@ Vercel reads `vercel.json`: it runs `npm ci` and `npm run build:web`, then serve
 
 ## Where to edit
 
-- `src/main.jsx` contains the company information, work types, photo captions, project enquiries, the SVG monogram and the gallery filters.
+- `src/main.jsx` contains the company information, work types, photo captions, project enquiries, the original double-roof logo and the gallery filters.
+- **Watch the build** opens `assets/build.mp4` from the homepage or the process section. The web version loads the video on demand. The offline version embeds it. If you replace the film, update the frame rate, frame count and stage boundaries in `src/Motion.jsx` to match.
 - `src/Motion.jsx` controls section reveals and the interactive five-stage build sequence (edit `stages` to change its photos and text).
 - `src/Frame.jsx` is the photo frame used by the project gallery. Its hover is pure CSS (a slow zoom and a rising label) in `src/layout.css`.
 - `src/layout.css` defines typography, responsive layouts, colours, motion easing (`--ease`) and reduced-motion rules.

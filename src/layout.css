@@ -21,6 +21,7 @@
   --stone: #ebe9e2;
   --cream: #fffef9;
   --sand: #e3c7a6;
+  --gold: #deb84e;
   --rule: #28272238;
   --muted: #595a52;
   --g: clamp(22px, 5.1vw, 140px);
@@ -294,6 +295,10 @@ address a:hover {
   gap: 11px;
   width: max-content;
   text-transform: uppercase;
+  color: var(--gold);
+}
+.identity svg {
+  color: #d4af37;
 }
 .identity > span {
   font-size: 28px;
@@ -302,6 +307,7 @@ address a:hover {
   font-weight: 650;
 }
 .identity small {
+  color: var(--cream);
   display: block;
   font-size: 9px;
   letter-spacing: 0.104em;
@@ -365,8 +371,39 @@ h1 em {
   letter-spacing: -0.025em;
   word-spacing: 0.065em;
 }
-.cover .explore {
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
   margin-top: clamp(32px, 4.5svh, 64px);
+}
+.watch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  font-size: 15px;
+  font-weight: 550;
+  color: var(--cream);
+  text-shadow: 0 1px 4px #0008;
+}
+.watch svg {
+  color: var(--gold);
+  transition: transform 0.35s var(--ease);
+}
+.watch:hover svg {
+  transform: scale(1.12);
+}
+.stageImage .watch {
+  position: absolute;
+  bottom: 5%;
+  left: 5%;
+  padding: 0 20px 0 12px;
+  background: var(--ink);
+  border-radius: 99px;
+}
+.cover .explore {
   background: #16171520;
   border: 1px solid #fffc;
   color: inherit;
@@ -806,6 +843,45 @@ dialog::backdrop {
   background: var(--sand);
   border-color: var(--sand);
 }
+.buildFilm {
+  width: min(960px, 94vw, (94dvh - 72px) * 4 / 3);
+  max-height: 94dvh;
+  padding: 0;
+  background: var(--ink);
+  color: var(--cream);
+}
+.buildFilm video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+.filmBar {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1.5vw, 18px);
+  padding: 0 clamp(12px, 3vw, 28px);
+  height: 72px;
+  font-size: clamp(14px, 2vw, 20px);
+}
+.filmBar > :first-child {
+  margin-right: auto;
+}
+.filmBar .micro {
+  color: var(--sand);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.filmBar .round {
+  border-color: #ffffff47;
+}
+.filmBar .round:hover:enabled {
+  background: var(--sand);
+  color: var(--ink);
+}
+.filmBar button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
 .panel h2 {
   font-size: clamp(42px, 4vw, 92px);
   margin: 0.43em 0;
@@ -1124,7 +1200,7 @@ textarea:focus {
   .serviceDetail > div {
     padding: 26px;
   }
-  .panel:not(.lightbox):not(.serviceDetail) {
+  .panel:not(.lightbox):not(.serviceDetail):not(.buildFilm) {
     padding: 52px 22px 32px;
   }
   .panel .dismiss {
@@ -1205,8 +1281,18 @@ textarea:focus {
   h1 em {
     font-size: 1.32em;
   }
-  .cover .explore {
+  .heroActions {
     margin-top: 32px;
+    column-gap: 16px;
+  }
+  .watch {
+    gap: 8px;
+    font-size: 14px;
+  }
+  .watch svg {
+    width: 23px;
+  }
+  .cover .explore {
     min-height: 47px;
     font-size: 14px;
     padding: 0 18px;
@@ -1261,6 +1347,23 @@ textarea:focus {
     letter-spacing: 0.07em;
   }
 }
+@media (max-width: 380px) {
+  .heroActions {
+    column-gap: 12px;
+  }
+  .cover .explore {
+    padding-inline: 12px;
+    gap: 8px;
+  }
+  .watch {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .filmBar .micro {
+    letter-spacing: 0.04em;
+    font-size: 10px;
+  }
+}
 @media (max-width: 370px) {
   .cover .quote {
     padding-inline: 10px;
@@ -1309,7 +1412,7 @@ textarea:focus {
   .introCopy h1 {
     animation-delay: 0.08s;
   }
-  .introCopy .explore {
+  .heroActions {
     animation-delay: 0.16s;
   }
   .revealed,

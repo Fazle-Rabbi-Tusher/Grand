@@ -1,2 +1,3 @@
 All fourteen images in assets/concepts are AI-generated illustrations. Some use the supplied construction and interior photographs as references. They do not document completed projects.
 Existing logos and company information from https://grandconstructiongroup.com.au/ and its About, Gallery, Services and Contact pages.
+The 3D build film is a 120-frame illustration rendered from an original Three.js model.

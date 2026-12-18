@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Frame } from './Frame.jsx';
-import { Process, useReveal } from './Motion.jsx';
+import { BuildVideo, Process, WatchBuild, useReveal } from './Motion.jsx';
 
 const art = window.GRAND,
   mail = 'info@grandconstructiongroup.com.au';
@@ -106,16 +106,8 @@ const values = [
 function Logo({ onClick }) {
   return (
     <a onClick={onClick} className="identity" href="#home" aria-label="Grand Construction Group home">
-      <svg
-        width="50"
-        viewBox="0 0 52 52"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="3.2"
-        aria-hidden="true"
-      >
-        <path d="M48 15 26 2 4 15v23l22 12 22-12V22L26 34v9L11 34.5V19l15-9 15 9M33 46v-9l8-4.4" />
-        <path d="M34 22l-8-4.5-8 4.5v9l3 1.7" />
+      <svg width="49" viewBox="0 0 64 59" fill="currentColor" aria-hidden="true">
+        <path d="M1 27V16L32 1l31 15v11L32 12zM1 44V33l31-15 31 15v11L32 29zM25 38h6v7h-6zm9 0h6v7h-6zM25 48h6v7h-6zm9 0h6v7h-6z" />
       </svg>
       <span>
         Grand<small>Construction Group</small>
@@ -157,7 +149,7 @@ function Arrow({ angle = 0 }) {
     </svg>
   );
 }
-function Cover({ start }) {
+function Cover({ start, watch }) {
   const [menu, show] = useState(false),
     [index, setIndex] = useState(0);
   const toggle = useRef(null),
@@ -240,9 +232,12 @@ function Cover({ start }) {
           <br />
           <em>since 1972.</em>
         </h1>
-        <a className="pill explore" href="#gallery">
-          Explore projects <Arrow angle={45} />
-        </a>
+        <div className="heroActions">
+          <a className="pill explore" href="#gallery">
+            Explore projects <Arrow angle={45} />
+          </a>
+          <WatchBuild onClick={watch} />
+        </div>
       </div>
       <div className="heroFoot">
         <a className="scrollLink micro" href="#company">
@@ -742,6 +737,7 @@ function App() {
   const close = () => setPopup(null);
   useReveal();
   const start = (topic = 'Quote request') => setPopup({ kind: 'contact', topic });
+  const watch = () => setPopup({ kind: 'build' });
   const collection = popup?.collection || photos;
   const see = (i, list = collection) =>
     setPopup({ kind: 'photo', collection: list, i: (i + list.length) % list.length });
@@ -754,18 +750,23 @@ function App() {
       <a href="#services" className="skip">
         Skip to services
       </a>
-      <Cover start={start} />
+      <Cover start={start} watch={watch} />
       <main>
         <Office showValues={() => setPopup({ kind: 'values' })} />
         <Journal see={see} />
         <Services select={(i) => setPopup({ kind: 'service', i })} />
         <Method start={start} />
-        <Process start={start} />
+        <Process start={start} watch={watch} />
 
         <Reviews />
         <Questions />
       </main>
       <Contact start={start} />
+      {popup?.kind === 'build' && (
+        <Modal title="3D construction sequence" kind="buildFilm" onClose={close}>
+          <BuildVideo />
+        </Modal>
+      )}
       {popup?.kind === 'contact' && (
         <Modal title="Quote enquiry" onClose={close}>
           <Enquiry topic={popup.topic} />
