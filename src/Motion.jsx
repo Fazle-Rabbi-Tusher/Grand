@@ -55,23 +55,75 @@ export function WatchBuild({ onClick }) {
   );
 }
 
-// The 3D render is a silent, constant-rate film. Stage boundaries are zero-based.
-const fps = 16;
-const frameCount = 120;
-const stageStarts = [0, 15, 35, 67, 90];
-const frameAt = (time) => Math.min(frameCount - 1, Math.floor(time * fps));
+// Both films are silent, constant-rate renders. Stage boundaries are zero-based.
+const fps = 20;
+const frameCount = 200;
+const frameAt = (time) => Math.min(frameCount - 1, Math.floor(time * fps + 0.0001));
+const films = [
+  {
+    name: 'House & pool',
+    description: '3D construction of a two-storey home with timber screens, a glazed balcony and a pool.',
+    source: window.GRAND.houseFilm,
+    poster: window.GRAND.housePoster,
+    filename: 'Grand-house.mp4',
+    stages: [
+      [0, 'Site preparation'],
+      [15, 'Groundworks'],
+      [42, 'Structure'],
+      [90, 'Lock-up'],
+      [125, 'Finishes'],
+      [158, 'Handover'],
+    ],
+  },
+  {
+    name: 'Dining terrace',
+    description: '3D recreation of a dining terrace with a slatted timber ceiling, pendant lights and built-in seating.',
+    source: window.GRAND.terraceFilm,
+    poster: window.GRAND.terracePoster,
+    filename: 'Grand-terrace.mp4',
+    stages: [
+      [0, 'Site preparation'],
+      [9, 'Groundworks'],
+      [39, 'Steel framing'],
+      [74, 'Roof & glazing'],
+      [94, 'Joinery'],
+      [115, 'Fit-out'],
+      [151, 'Handover'],
+    ],
+  },
+];
 
 export function BuildVideo() {
+  const [selected, select] = useState(films[0]);
+  return (
+    <>
+      <div className="filmChoices" role="group" aria-label="Choose a 3D build">
+        {films.map((film) => (
+          <button
+            key={film.name}
+            aria-pressed={selected === film}
+            onClick={() => select(film)}
+          >
+            {film.name}
+          </button>
+        ))}
+      </div>
+      <Film key={selected.name} film={selected} />
+    </>
+  );
+}
+
+function Film({ film }) {
   const ref = useRef(null);
   const [frame, setFrame] = useState(0);
   const [failed, setFailed] = useState(false);
   const [ready, setReady] = useState(false);
-  const stage = stageStarts.filter((first) => first <= frame).length - 1;
+  const stage = film.stages.filter(([first]) => first <= frame).length - 1;
 
   // Keep the short film seekable even on static hosts without HTTP range support.
   useEffect(() => {
     const video = ref.current;
-    const source = window.GRAND.buildVideo;
+    const source = film.source;
     if (source.startsWith('data:') || location.protocol === 'file:') {
       video.src = source;
       return;
@@ -95,7 +147,7 @@ export function BuildVideo() {
       controller.abort();
       if (url) URL.revokeObjectURL(url);
     };
-  }, []);
+  }, [film.source]);
 
   useEffect(() => {
     const video = ref.current;
@@ -122,11 +174,12 @@ export function BuildVideo() {
     <>
       <video
         ref={ref}
+        poster={film.poster}
         controls
         autoPlay
         muted
         playsInline
-        aria-label="3D model of a two-storey home being built from foundations to handover"
+        aria-label={film.description}
         onLoadedData={() => setReady(true)}
         onTimeUpdate={({ currentTarget }) => {
           if (!currentTarget.requestVideoFrameCallback) setFrame(frameAt(currentTarget.currentTime));
@@ -135,10 +188,10 @@ export function BuildVideo() {
       />
       <div className="filmBar">
         {failed ? (
-          <a href={window.GRAND.buildVideo} download="Grand-build.mp4">Download the 3D build video (MP4)</a>
+          <a href={film.source} download={film.filename}>Download the 3D build video (MP4)</a>
         ) : (
           <>
-            <span>{ready ? stages[stage][1] : 'Loading…'}</span>
+            <span>{ready ? film.stages[stage][1] : 'Loading…'}</span>
             <button className="round" aria-label="Previous frame" disabled={!frame} onClick={() => step(-1)}>
               <FrameIcon />
             </button>

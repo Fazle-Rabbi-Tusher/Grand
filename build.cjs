@@ -17,7 +17,10 @@ function build(){
  const files = fs.readdirSync(path.join(__dirname,'assets')).filter(n=>/\.(jpg|png)$/.test(n));
  const concepts = fs.readdirSync(path.join(__dirname,'assets/concepts')).filter(n=>n.endsWith('.webp')).map(n=>'concepts/'+n);
  const sources = Object.fromEntries([...files,...concepts].map(n=>[path.parse(n).name,media(n)]));
- sources.buildVideo = media('build.mp4');
+ sources.houseFilm = media('build.mp4') + (separate ? '?v=2' : '');
+ sources.terraceFilm = media('terrace.mp4');
+ sources.housePoster = media('house-start.webp');
+ sources.terracePoster = media('terrace-start.webp');
  const js = esbuild.buildSync({absWorkingDir:__dirname,entryPoints:['./src/main.jsx'],jsx:'automatic',bundle:true,write:false,format:'iife',target:'es2020',minify:true,legalComments:'none',define:{'process.env.NODE_ENV':'"production"'}}).outputFiles[0].text;
  const css=read('src/layout.css').replace(/@asset\s*\((.*?)\)/g,(_,file)=>'url("'+media(file)+'")');
  const licences=['react','react-dom','scheduler'].map(name=>name+'\n'+read('node_modules/'+name+'/LICENSE')).concat(['dmsans','instrumentserif'].map(n=>read('assets/'+n+'.txt')));
